@@ -269,6 +269,8 @@ Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspac
 
 
 Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y Autorrecuperación Automática
+<img width="1923" height="383" alt="image" src="https://github.com/user-attachments/assets/5136ac4d-18a6-44b1-a1bc-c0646202e7b5" />
+
 
 Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y Memoria RAM en Nodos y Pods
 
