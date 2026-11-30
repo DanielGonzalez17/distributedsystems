@@ -228,6 +228,16 @@ multipass exec k3s-node-1 -- sudo kubectl get clusterrolebinding --kubeconfig=/e
 ```
 
 ---
+Aplicación de Estándares de Seguridad (pod-security.kubernetes.io/warn=restricted y audit=restricted) en el Namespace store
+<img width="562" height="290" alt="image" src="https://github.com/user-attachments/assets/7bf7e075-8994-4582-adce-13a8f8e9129e" />
+
+Verificación de Etiquetas de Seguridad Restringida y GitOps (--show-labels) en el Namespace store
+<img width="742" height="387" alt="image" src="https://github.com/user-attachments/assets/b980c0f9-c9ce-4904-9760-832e4105e452" />
+
+Estabilidad de Microservicios (1/1 Running) y Consumo de Memoria (free -h) tras el Endurecimiento de Seguridad
+<img width="745" height="387" alt="image" src="https://github.com/user-attachments/assets/033bc17a-863f-4582-a84e-17e2d6993e6e" />
+
+
 
 ## Fase 8 — Puesta en marcha y validación
 
