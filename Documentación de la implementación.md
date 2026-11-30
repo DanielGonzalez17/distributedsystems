@@ -281,6 +281,8 @@ Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de Mar
 
 
 Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxCD) y Estándares de Seguridad (PSA restricted)
+<img width="1917" height="560" alt="image" src="https://github.com/user-attachments/assets/e94a7a47-49ff-4fa8-9782-cfa133702967" />
+
 
 Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Cola de Reseñas (RabbitMQ + MongoDB)
 
