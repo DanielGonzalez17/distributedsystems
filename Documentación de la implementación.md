@@ -255,6 +255,7 @@ multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTim
 
 Evidencia Desempeño 1 (Daniel - k3s-node-1): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis)
 <img width="1111" height="407" alt="Captura de pantalla 2026-11-29 144952" src="https://github.com/user-attachments/assets/b5f3e9f4-848f-4bb2-9601-8e9a0b21a80f" />
+Esta prueba evaluó el impacto de la memoria caché distribuida en los tiempos de respuesta del catálogo de productos mediante consultas consecutivas al endpoint /products/cheapest de store-api. En la primera solicitud (Cache Miss), el sistema consultó directamente la base de datos relacional MariaDB y almacenó el resultado en Redis con un tiempo de vida (TTL) de 60 segundos; en las peticiones subsecuentes (Cache Hit), la respuesta se sirvió directamente desde memoria, demostrando una reducción significativa en la latencia de lectura y liberando carga de procesamiento sobre MariaDB.
 
 
 Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilidad (100 Peticiones HTTP vía Red Mesh)
