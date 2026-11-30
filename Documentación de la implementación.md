@@ -65,6 +65,10 @@ terraform fmt -check -recursive
 terraform validate
 ```
 
+Clúster Distribuido en K3s: Despliegue Remoto y Alta Disponibilidad
+<img width="1917" height="706" alt="Captura de pantalla 2026-11-29 201039" src="https://github.com/user-attachments/assets/78aed978-6ebd-4cb7-8cfc-19c8d7c3c90e" />
+
+
 ---
 
 ## Fase 2 — Workloads y capa de datos en Kubernetes
@@ -84,6 +88,10 @@ multipass exec k3s-node-1 -- sudo kubectl run curl-check --rm -i --restart=Never
 
 ---
 
+Evidencia Fase 2: Despliegue Activo de Microservicios (Deployments), Bases de Datos (StatefulSets) y Servicios en el Clúster K3s
+<img width="1205" height="687" alt="image" src="https://github.com/user-attachments/assets/e2d6c4c1-0ddb-46d6-8aa7-e9208a0b2dea" />
+
+
 ## Fase 3 — Colas de mensajería y procesamiento asíncrono
 
 ### Lo que hicimos
@@ -101,6 +109,14 @@ multipass exec k3s-node-1 -- sudo kubectl logs -n store deploy/store-worker --ta
 ```
 
 ---
+
+Verificación de Colas (reviews.queue y reviews.dlq) y Logs de Escucha en store-worker
+<img width="737" height="385" alt="image" src="https://github.com/user-attachments/assets/ecb583f5-84fe-4ab5-9869-8112f0ce2686" />
+
+Estado Activo (1/1 Running) del Broker rabbitmq-0 y Réplicas de store-worker
+<img width="741" height="391" alt="image" src="https://github.com/user-attachments/assets/f5412e45-1e03-4926-979b-239c8dd8a78b" />
+
+
 
 ## Fase 4 — CI/CD con GitHub Actions
 
