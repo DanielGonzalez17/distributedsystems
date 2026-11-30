@@ -272,6 +272,7 @@ Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspac
 
 Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y Autorrecuperación Automática
 <img width="1923" height="383" alt="image" src="https://github.com/user-attachments/assets/5136ac4d-18a6-44b1-a1bc-c0646202e7b5" />
+Para comprobar la tolerancia a fallos a nivel de contenedor, se ejecutó la eliminación forzada e inmediata (Pod Kill) de las réplicas activas de store-api dentro del namespace store. El controlador ReplicaSet de Kubernetes detectó la caída al instante y desplegó automáticamente dos nuevos pods en estado Running, distribuyéndolos en alta disponibilidad entre k3s-node-1 y k3s-node-3 sin intervención manual.
 
 
 Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y Memoria RAM en Nodos y Pods
@@ -280,6 +281,7 @@ Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y 
 
 Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de MariaDB y Definiciones de RabbitMQ
 <img width="1923" height="410" alt="image" src="https://github.com/user-attachments/assets/010c9b4a-b26d-4e65-9dd5-f69f0d0b38e3" />
+Esta prueba validó los procedimientos de continuidad operativa mediante la generación de copias de seguridad consistentes de los componentes críticos de estado y mensajería. Se ejecutó un volcado lógico completo de todas las bases de datos de MariaDB utilizando mariadb-dump, obteniendo un archivo íntegro de 3.1 MB, y simultáneamente se exportó la definición completa de topología, colas, intercambios y enlaces de RabbitMQ en formato JSON.
 
 
 Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxCD) y Estándares de Seguridad (PSA restricted)
@@ -288,6 +290,8 @@ Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxC
 
 Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Cola de Reseñas (RabbitMQ + MongoDB)
 <img width="1916" height="471" alt="image" src="https://github.com/user-attachments/assets/ec7c0498-012b-4445-b285-6d27736d6342" />
+Con el objetivo de asegurar la consistencia de datos frente a posibles reintentos de entrega de mensajes, se registró el conteo inicial de documentos en la colección storedb.product_reviews de MongoDB (25 registros) y se envió una reseña controlada a través de la API. Tras el procesamiento asíncrono por parte de los consumidores concurrentes, se confirmó un incremento exacto de una unidad (26 documentos totales), demostrando que no se generan registros duplicados.
+
 
 
 Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desviación (Drift Correction) con FluxCD
@@ -296,6 +300,7 @@ Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desvia
 
 Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauración Completa (Backup & Restore) en MongoDB
 <img width="1923" height="620" alt="image" src="https://github.com/user-attachments/assets/6ca90000-b385-4390-95d7-5cd8da9aa2e3" />
+Esta prueba comprobó la recuperabilidad total del almacén documental mediante la extracción de una copia binaria de la base de datos storedb con mongodump y su posterior restauración destructiva controlada utilizando mongorestore --drop. El proceso finalizó con cero fallos y restauró íntegramente los 26 documentos de la colección product_reviews, validando la integridad de los datos tras un escenario de pérdida total.
 
 
 Evidencia Desempeño 12 (Alexis - k3s-node-3): Simulación de Aislamiento de Nodo (Cordon/Uncordon) y Continuidad de Servicio
