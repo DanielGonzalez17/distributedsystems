@@ -136,6 +136,19 @@ cd ..\worker; npm install --no-audit --no-fund; npm test --if-present
 
 ---
 
+Validación de Integración Continua (CI/CD): Compilación y Publicación Automatizada en GitHub Actions y GHCR
+<img width="1600" height="658" alt="image" src="https://github.com/user-attachments/assets/f0fc9904-207a-486d-b4e4-d58ec4b4e44e" />
+
+Comprobar en el Clúster que los Pods usan las Imágenes de GHCR
+<img width="1917" height="608" alt="image" src="https://github.com/user-attachments/assets/43e71441-761f-4192-b79a-b153e768f80f" />
+
+Comprobar que el Nodo Remoto (k3s-node-3) tiene las Imágenes Descargadas en containerd
+<img width="1917" height="410" alt="image" src="https://github.com/user-attachments/assets/f10a3194-6076-4bde-8b74-8f3d7a7c0a03" />
+
+
+
+
+
 ## Fase 5 — GitOps con FluxCD
 
 ### Lo que hicimos
