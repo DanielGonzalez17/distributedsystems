@@ -44,6 +44,10 @@ El sistema original abarca distintos módulos funcionales del dominio de tienda 
 
 A lo largo de todo el proceso aplicamos un criterio pragmático: partimos de una VM con **`3.3Gi` de RAM total** y cuidamos los recursos para que al final nos quedaran **`~2.0Gi` disponibles**, implementando cada fase de manera funcional y verificable sin sobrecargar el entorno con variantes pesadas o réplicas múltiples innecesarias.
 
+## Funcionamiento de la tienda (store-web) y trazas en vivo con cache hit en Redis
+<img width="1896" height="1035" alt="image" src="https://github.com/user-attachments/assets/5a7d382b-00ca-4595-a753-6bb8af2626a3" />
+
+
 ---
 
 ## Fase 0 — Prerrequisitos, configuración 12-factor y contenedores
