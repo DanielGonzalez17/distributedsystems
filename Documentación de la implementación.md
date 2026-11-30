@@ -277,6 +277,8 @@ Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y 
 
 
 Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de MariaDB y Definiciones de RabbitMQ
+<img width="1923" height="410" alt="image" src="https://github.com/user-attachments/assets/010c9b4a-b26d-4e65-9dd5-f69f0d0b38e3" />
+
 
 Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxCD) y Estándares de Seguridad (PSA restricted)
 
