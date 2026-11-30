@@ -285,6 +285,8 @@ Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxC
 
 
 Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Cola de Reseñas (RabbitMQ + MongoDB)
+<img width="1916" height="471" alt="image" src="https://github.com/user-attachments/assets/ec7c0498-012b-4445-b285-6d27736d6342" />
+
 
 Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desviación (Drift Correction) con FluxCD
 
