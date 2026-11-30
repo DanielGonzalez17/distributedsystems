@@ -211,6 +211,22 @@ Monitoreo de Disponibilidad (up) y Métricas de Contenedores (mariadb, mongodb, 
 Consulta PromQL Agregada (sum(up)) y Series Temporales del Clúster K3s en Prometheus
 <img width="1600" height="895" alt="image" src="https://github.com/user-attachments/assets/5450d749-6f40-4ae1-8070-d9c9aa1da657" />
 
+En el clúster de 3 nodos (`k3s-node-1`, `k3s-node-2` y `k3s-node-3`) los agentes desplegados como `DaemonSet` en el namespace `monitoring` son **6 pods en total** (1 por nodo de cada tipo), sin agentes de Wazuh ni OTel Collector desplegados en este entorno:
+
+* **Agentes de métricas de nodo (`loki-stack-prometheus-node-exporter` — 3 pods):** recolectan métricas de hardware y sistema operativo de cada máquina (CPU, memoria, disco y red) y las exponen para Prometheus/Grafana en cada nodo:
+  * `loki-stack-prometheus-node-exporter-zhssr` en `k3s-node-1`
+  * `loki-stack-prometheus-node-exporter-rr5tl` en `k3s-node-2`
+  * `loki-stack-prometheus-node-exporter-c6zv8` en `k3s-node-3`
+* **Agentes de recolección de logs (`loki-stack-promtail` — 3 pods):** leen y envían los registros de los contenedores y del nodo hacia Loki para su consulta y filtrado en **Grafana**:
+  * `loki-stack-promtail-7rp7b` en `k3s-node-1`
+  * `loki-stack-promtail-l8zgk` en `k3s-node-2`
+  * `loki-stack-promtail-w5dm6` en `k3s-node-3`
+
+En la siguiente captura se muestran las pruebas y la verificación del monitoreo y los agentes en el clúster:
+
+<img width="1634" height="716" alt="image" src="https://github.com/user-attachments/assets/c91aba95-75c2-4f9c-b551-88b57bf37f9c" />
+
+
 
 ## Fase 7 — Seguridad en Kubernetes
 
