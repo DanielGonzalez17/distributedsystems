@@ -265,6 +265,8 @@ Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ 
 
 
 Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspace_hits) y Llaves Activas en Redis
+<img width="1917" height="1010" alt="image" src="https://github.com/user-attachments/assets/238ff523-5bd4-43c1-8b2a-022acff05c20" />
+
 
 Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y Autorrecuperación Automática
 
