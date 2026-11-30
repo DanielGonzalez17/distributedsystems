@@ -1,0 +1,188 @@
+# Implementación del Upgrade Plan (`PLATFORM-MIGRATION-PLAN.md`) — Parcial 2
+
+**Repositorio base (fork del proyecto del profesor):** `tuxtter/distributedsystems` (`D:\distributedsystems`)  
+**Entorno:** K3s (`v1.31.2+k3s1`) sobre Multipass (`k3s-node-1`, `3.3Gi` de RAM total, ~`2.0Gi` disponibles al final)  
+**Alcance implementado:** Fases **0 a 8** (implementación funcional y ligera adaptada al entorno de laboratorio).
+
+---
+
+## Contexto, arquitectura general y criterio de implementación
+
+Partimos de hacer un **fork del repositorio del profesor** (`tuxtter/distributedsystems`) para trabajar sobre nuestra propia copia local en `D:\distributedsystems`, tomando como referencia el upgrade plan (`PLATFORM-MIGRATION-PLAN.md`) que establece la hoja de ruta para evolucionar el sistema distribuido hacia una arquitectura basada en **Kubernetes (K3s)** con enfoque declarativo y automatizado.
+
+El sistema original abarca distintos módulos funcionales del dominio de tienda y catálogo (interfaz web, API de aplicación, procesamiento en segundo plano mediante colas, almacenamiento relacional y documental, caché y componentes de infraestructura y monitoreo). Migrar este conjunto a Kubernetes implica coordinar múltiples capas:
+
+1. **Preparación de código y contenedores (Fase 0):** separar responsabilidades, externalizar configuración por variables de entorno y dejar listos los scripts y definiciones de contenedor.
+2. **Infraestructura y clúster base (Fase 1):** levantar y administrar el clúster K3s (`v1.31.2+k3s1`) sobre la máquina virtual `k3s-node-1` con Multipass, manteniendo la base declarativa de Terraform en `infra/terraform/`.
+3. **Cargas de trabajo y datos en Kubernetes (Fase 2):** desplegar servicios, controladores y persistencia en el namespace `store`, verificando su comunicación interna y su alineación con el esquema de base de datos.
+4. **Mensajería y procesamiento asíncrono (Fase 3):** operar el broker de colas y el worker consumidor para desacoplar operaciones que no deben bloquear la respuesta principal.
+5. **Integración y entrega continua — CI/CD (Fase 4):** estructurar workflows en GitHub Actions y validar dependencias, paquetes y scripts de los servicios.
+6. **Entrega continua declarativa — GitOps con FluxCD (Fase 5):** sincronizar el estado deseado del repositorio hacia el clúster mediante controladores en `flux-system`, `GitRepository` y `Kustomization`.
+7. **Observabilidad y monitoreo (Fase 6):** centralizar métricas, paneles en **Grafana**, revisión de reglas de chequeo en Nagios y trazas/encabezados en el código.
+8. **Seguridad en el clúster (Fase 7):** aplicar controles nativos como `Pod Security Admission` (`restricted`) e inspeccionar permisos RBAC.
+9. **Puesta en marcha y validación (Fase 8):** verificar recuperación ante fallos de pods, pruebas acotadas desde `resilience-lab/` y persistencia/esquema de datos.
+
+A lo largo de todo el proceso aplicamos un criterio pragmático: partimos de una VM con **`3.3Gi` de RAM total** y cuidamos los recursos para que al final nos quedaran **`~2.0Gi` disponibles**, implementando cada fase de manera funcional y verificable sin sobrecargar el entorno con variantes pesadas o réplicas múltiples innecesarias.
+
+---
+
+## Fase 0 — Prerrequisitos, configuración 12-factor y contenedores
+
+### Lo que hicimos
+* Tomamos el código base del fork del proyecto del profesor y organizamos los módulos principales en `application/` (`index.js`, `init-db.js`, `Dockerfile`, `package.json`), `web/` (`catalog.js`, `Dockerfile`) y `worker/` (`index.js`, `Dockerfile`, `package.json`), manteniendo una separación clara entre la capa web/catálogo, la lógica de negocio y API, la inicialización de datos y el procesamiento en segundo plano.
+* Configuramos el uso de variables de entorno para resolver hosts, puertos, credenciales o cadenas de conexión hacia bases de datos, caché y broker de mensajería sin incrustar valores fijos dependientes de una sola máquina, permitiendo que cada componente se adapte a su entorno de ejecución.
+* Revisamos la sintaxis de los archivos JavaScript clave (`application/index.js`, `application/init-db.js` y `worker/index.js`) para descartar errores de sintaxis antes de construir o ejecutar los servicios, verificando también la coherencia de los scripts y dependencias declaradas en cada `package.json`.
+* Preparamos y revisamos los `Dockerfile` de cada servicio (`application/Dockerfile`, `web/Dockerfile` y `worker/Dockerfile`) para asegurar la empaquetación limpia de dependencias, archivos de aplicación y comandos de inicio en contenedores.
+* **Simplificaciones aplicadas:** no se exigió una estandarización exhaustiva de todos los endpoints avanzados ni el uso de imágenes minimalistas *distroless* o *scratch* complejas en cada componente, priorizando contenedores prácticos y fáciles de depurar en el laboratorio.
+
+### Comandos de referencia
+```powershell
+cd D:\distributedsystems
+node -c application/index.js
+node -c application/init-db.js
+node -c worker/index.js
+Select-String -Path .\application\index.js -Pattern "healthz|readyz|process\.env"
+```
+
+---
+
+## Fase 1 — Infraestructura como Código (IaC) y Clúster K3s
+
+### Lo que hicimos
+* Instalamos, iniciamos y operamos el clúster K3s (`v1.31.2+k3s1`) sobre la máquina virtual `k3s-node-1` administrada mediante Multipass, asegurando que el entorno base quedara disponible y respondiendo a las consultas administrativas del clúster.
+* Supervisamos el estado del servicio `k3s`, el comportamiento del API server y la salud general del nodo para mantener el clúster estable durante el despliegue y las pruebas de las fases posteriores.
+* Revisamos y mantuvimos la estructura de Terraform en `infra/terraform/` (`modules`, `envs/dev`, `envs/prod`), comprobando el formato de los archivos y la validez sintáctica de la configuración como base de infraestructura como código del repositorio.
+* Verificamos el estado de los nodos del clúster (`kubectl get nodes -o wide`) para confirmar la versión de K3s, la condición `Ready` y la conectividad del nodo de trabajo.
+* **Simplificaciones aplicadas:** no se levantó un clúster multi-nodo completo en alta disponibilidad ni se mantuvieron encendidos todos los nodos en simultáneo cuando eso afectaba la estabilidad del entorno de pruebas, ni se ejecutó un ciclo completo de aprovisionamiento remoto con estado compartido externo.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- free -h
+multipass exec k3s-node-1 -- sudo kubectl get nodes -o wide --kubeconfig=/etc/rancher/k3s/k3s.yaml
+
+cd D:\distributedsystems\infra\terraform
+terraform fmt -check -recursive
+terraform validate
+```
+
+---
+
+## Fase 2 — Workloads y capa de datos en Kubernetes
+
+### Lo que hicimos
+* Desplegamos los componentes de aplicación, interfaz web y procesamiento asíncrono en el namespace `store` (`store-api`, `store-web` y `store-worker`), definiendo sus objetos `Service` para permitir la resolución interna por DNS dentro del clúster y la comunicación ordenada entre capas.
+* Desplegamos los servicios de persistencia y caché en el mismo namespace `store` (`mariadb-0`, `mongodb-0`, `rabbitmq-0` y `redis`), articulándolos con el esquema de base de datos definido en `database/catalog.sql`, los scripts de inicialización y los manifiestos ubicados en `deploy/` y `clusters/`.
+* Revisamos el estado de los `Deployment`, `StatefulSet`, `Service` y `Pod` en `store` para comprobar que las cargas alcanzaran un estado operativo (`Running` y listas para atender tráfico) sin quedar atrapadas en errores de imagen, configuración o montaje.
+* Ejecutamos pruebas HTTP internas desde un pod efímero dentro del namespace `store` hacia `store-web` y `store-api` para validar que los servicios respondieran correctamente en sus puertos/rutas internos y medir sus tiempos de respuesta sin fallos de conexión.
+* **Simplificaciones aplicadas:** no se desplegaron clústeres de bases de datos en alta disponibilidad (como MariaDB Galera, MongoDB ReplicaSet o Redis Sentinel), ni se aplicaron `NetworkPolicy` estrictas, `HPA` o `PDB` completos ni la totalidad de *overlays* productivos del plan.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get deploy,statefulset,svc,pods -n store --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl run curl-check --rm -i --restart=Never -n store --image=curlimages/curl:8.10.1 --kubeconfig=/etc/rancher/k3s/k3s.yaml -- sh -c "curl -s -o /dev/null -w 'store-web: %{http_code} (%{time_total}s)\n' http://store-web:80; curl -s -o /dev/null -w 'store-api: %{http_code} (%{time_total}s)\n' http://store-api:3000/healthz"
+```
+
+---
+
+## Fase 3 — Colas de mensajería y procesamiento asíncrono
+
+### Lo que hicimos
+* Desplegamos y verificamos `rabbitmq-0` y `store-worker` en el namespace `store` para implementar el procesamiento asíncrono de eventos y tareas en segundo plano, evitando que operaciones diferidas bloquearan el flujo principal de respuesta de la aplicación.
+* Revisamos y ajustamos la lógica de integración entre productores y consumidores en `application/index.js` y `worker/index.js`, asegurando que el worker pudiera conectarse al broker, escuchar las colas correspondientes y procesar los mensajes recibidos.
+* Consultamos las colas existentes, el número de mensajes y los consumidores activos en RabbitMQ mediante `rabbitmqctl list_queues` para verificar que el broker y los consumidores estuvieran correctamente vinculados.
+* Inspeccionamos los registros recientes de `store-worker` (`kubectl logs`) para comprobar la conexión activa al broker, el procesamiento de mensajes y la ausencia de excepciones no controladas o bucles de reinicio (*CrashLoopBackOff*).
+* **Simplificaciones aplicadas:** se utilizó una instancia única de RabbitMQ (`rabbitmq-0`) en lugar de un clúster de 3 réplicas con *quorum queues*, y no se implementó autoescalado basado en colas con KEDA ni una infraestructura compleja de *dead-letter queues*, reintentos con *backoff* o calentamiento de caché avanzado.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get pods -n store -l "app.kubernetes.io/name=rabbitmq" --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl exec -n store rabbitmq-0 --kubeconfig=/etc/rancher/k3s/k3s.yaml -- rabbitmqctl list_queues name messages consumers
+multipass exec k3s-node-1 -- sudo kubectl logs -n store deploy/store-worker --tail=30 --kubeconfig=/etc/rancher/k3s/k3s.yaml
+```
+
+---
+
+## Fase 4 — CI/CD con GitHub Actions
+
+### Lo que hicimos
+* Configuramos y revisamos el flujo de automatización de construcción en `.github/workflows/build-images.yml` dentro de nuestro fork para estandarizar la compilación/construcción de imágenes de los servicios del proyecto y dejar documentado el flujo de integración continua.
+* Verificamos los archivos `package.json`, la resolución e instalación de dependencias mediante `npm` y los scripts o pruebas definidos en `application/` y `worker/` para detectar problemas de dependencias o errores de ejecución de forma temprana.
+* Revisamos la consistencia entre los cambios realizados en el código fuente, los `Dockerfile` y los manifiestos del repositorio para mantener alineada la evolución de los servicios con el entorno desplegado.
+* **Simplificaciones aplicadas:** no se incluyeron todas las etapas avanzadas del plan ideal, como escaneo con Trivy integrado obligatoriamente en el pipeline, firmas criptográficas de imágenes con `cosign`, generación de SBOM, federación OIDC completa o suites exhaustivas de pruebas automatizadas.
+
+### Comandos de referencia
+```powershell
+cd D:\distributedsystems
+Get-Content .\.github\workflows\build-images.yml
+cd .\application; npm install --no-audit --no-fund; npm test --if-present
+cd ..\worker; npm install --no-audit --no-fund; npm test --if-present
+```
+
+---
+
+## Fase 5 — GitOps con FluxCD
+
+### Lo que hicimos
+* Instalamos, verificamos y operamos los componentes de FluxCD en el namespace `flux-system` para establecer un flujo de sincronización declarativa donde el estado del clúster se gestiona a partir de nuestro fork en GitHub.
+* Inspeccionamos los objetos `GitRepository` y `Kustomization` en `flux-system` para verificar el enlace con el repositorio, la ruta de los manifiestos en `clusters/` y `deploy/` y la reconciliación hacia el namespace `store`.
+* Comprobamos el estado de los pods de los controladores de FluxCD (`Running`) y revisamos los mensajes de reconciliación para asegurar que los cambios declarativos se aplicaran de forma ordenada.
+* **Simplificaciones aplicadas:** no se implementó todo el flujo multi-entorno completo ni la automatización de actualización de imágenes (`ImageRepository`, `ImagePolicy` e `ImageUpdateAutomation`), ni cifrado/gestión con SOPS o External Secrets ni alertas externas de reconciliación.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get pods -n flux-system --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl get gitrepository,kustomization -n flux-system --kubeconfig=/etc/rancher/k3s/k3s.yaml
+```
+
+---
+
+## Fase 6 — Observabilidad y monitoreo
+
+### Lo que hicimos
+* Desplegamos y verificamos los pods y servicios de monitoreo en el namespace `monitoring`, incluyendo **Grafana** para la visualización de paneles, métricas y seguimiento del estado del clúster y de las cargas desplegadas en `store`.
+* Utilizamos **Grafana** para consultar tableros y métricas del entorno, revisar el comportamiento de los servicios y observar cómo respondían los componentes durante la operación y las pruebas.
+* Revisamos las definiciones de hosts, servicios y comandos de chequeo en `nagios/architecture.cfg` para contrastar las reglas de supervisión y chequeos definidos en el proyecto.
+* Buscamos referencias y rastros de trazado o encabezados (`trace`, `otel`, `opentelemetry`, `x-trace`) en `application/index.js` y `web/catalog.js` para identificar el nivel de trazabilidad presente en el código.
+* **Simplificaciones aplicadas:** no se desplegó el stack LGTM completo (como Tempo y Mimir) ni instrumentación OpenTelemetry integral en todos los servicios o alertas SLO / *burn-rate* exhaustivas, conservando un monitoreo ligero con **Grafana** y los componentes esenciales acordes al entorno.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get pods,svc -n monitoring --kubeconfig=/etc/rancher/k3s/k3s.yaml
+
+cd D:\distributedsystems
+Select-String -Path .\nagios\architecture.cfg -Pattern "define host|define service|check_command"
+Select-String -Path .\application\index.js,.\web\catalog.js -Pattern "trace|otel|opentelemetry|x-trace" -CaseSensitive:$false
+```
+
+---
+
+## Fase 7 — Seguridad en Kubernetes
+
+### Lo que hicimos
+* Aplicamos y verificamos las etiquetas de `Pod Security Admission` (`pod-security.kubernetes.io/audit=restricted` y `pod-security.kubernetes.io/warn=restricted`) sobre el namespace `store` para auditar y emitir advertencias cuando alguna carga no cumpla con el perfil restringido.
+* Inspeccionamos los recursos `Role`, `RoleBinding` y `ClusterRoleBinding` vinculados al namespace `store` y a los componentes del proyecto para revisar los permisos configurados dentro del clúster y detectar asignaciones amplias o innecesarias.
+* Revisamos la configuración general de los manifiestos y servicios para evitar exposiciones innecesarias o configuraciones inseguras evidentes dentro del alcance del laboratorio.
+* **Simplificaciones aplicadas:** no se desplegó Wazuh completo con agentes en todo el clúster, ni auditorías CIS automatizadas (`kube-bench`), `cert-manager`/mTLS completo o políticas de admisión basadas en firma criptográfica.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get ns store --show-labels --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl get role,rolebinding -n store --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl get clusterrolebinding --kubeconfig=/etc/rancher/k3s/k3s.yaml | Select-String "store|wazuh|cert-manager"
+```
+
+---
+
+## Fase 8 — Puesta en marcha y validación
+
+### Lo que hicimos
+* Ejecutamos pruebas de recuperación ante la caída controlada de un pod en el namespace `store` para verificar que el controlador correspondiente creara una nueva réplica, pasara a `Running` y mantuviera la disponibilidad del servicio sin afectar la estabilidad del clúster.
+* Revisamos los escenarios documentados en `resilience-lab/TEST-PLAN.md` y realizamos pruebas de carga y respuesta acotadas vigilando en paralelo el comportamiento de los pods y el estado del nodo.
+* Comprobamos el esquema base en `database/catalog.sql` y los objetos `PersistentVolumeClaim` (`PVC`) en el namespace `store` para verificar la persistencia de datos y la base de respaldo/recuperación del sistema.
+* **Simplificaciones aplicadas:** las validaciones se realizaron de forma ligera y acotada al entorno de pruebas, sin desplegar Chaos Mesh o Litmus completos, sin ejecutar un corte paralelo pesado con ponderaciones DNS ni retirar componentes heredados fuera de nuestro entorno de laboratorio.
+
+### Comandos de referencia
+```powershell
+multipass exec k3s-node-1 -- sudo kubectl get pvc -n store --kubeconfig=/etc/rancher/k3s/k3s.yaml
+multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTimestamp --kubeconfig=/etc/rancher/k3s/k3s.yaml | Select-Object -Last 15
+```
