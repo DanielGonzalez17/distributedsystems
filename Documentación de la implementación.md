@@ -254,6 +254,8 @@ multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTim
 ```
 
 Evidencia Desempeño 1 (Daniel - k3s-node-1): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis)
+<img width="1111" height="407" alt="Captura de pantalla 2026-11-29 144952" src="https://github.com/user-attachments/assets/b5f3e9f4-848f-4bb2-9601-8e9a0b21a80f" />
+
 
 Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilidad (100 Peticiones HTTP vía Red Mesh)
 
