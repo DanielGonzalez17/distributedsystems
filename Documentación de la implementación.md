@@ -1,16 +1,15 @@
 # Implementación del Upgrade Plan (`PLATFORM-MIGRATION-PLAN.md`) — Parcial 3
 
-### Herramientas usadas en el entorno dividido (Daniel y Alexis)
-
-* **Multipass:** motor de máquinas virtuales en Windows que permitió encender y administrar las instancias de cada equipo por separado (`k3s-node-1` y `k3s-node-2` en la PC de Daniel; `k3s-node-3` en la PC de Alexis).
-* **Tailscale:** red malla (*mesh network*) usada para conectar de forma segura los nodos entre computadoras distintas, permitiendo que `k3s-node-3` se comunicara con los nodos de Daniel y mantuviera el estado `Ready` en el clúster.
-* **K3s:** distribución ligera de Kubernetes (`v1.31.2+k3s1`) que unificó los 3 nodos (`k3s-node-1`, `k3s-node-2` y `k3s-node-3`) bajo un mismo clúster para correr los pods, servicios, almacenamiento y cargas de trabajo.
-* **kubectl:** herramienta de línea de comandos usada para consultar el estado de los nodos y pods (`kubectl get nodes`, `kubectl get pods -A -o wide`), revisar logs, reiniciar despliegues y abrir accesos locales (`kubectl port-forward`) hacia la tienda (`store-web` en `localhost:8080`) y Grafana.
-* **Git y GitHub (`tuxtter/distributedsystems`):** repositorio base (fork) donde se mantuvieron el código, manifiestos y documentación del proyecto sincronizados entre ambos.
-* **FluxCD:** operador GitOps (`flux-system`) encargado de reconciliar de forma declarativa el estado del clúster a partir del repositorio en Git.
-* **GitHub Actions y GHCR:** automatización de construcción y publicación de imágenes de contenedor para los servicios (`store-api`, `store-web`, `store-worker`) hacia el registro de GitHub.
-* **Stack de monitoreo en `monitoring` (`loki-stack`, Prometheus, Loki y Grafana):** herramientas para recolectar métricas de nodos y contenedores, centralizar logs y visualizar tableros y consultas en **Grafana**.
-* **Componentes del stack `store` (`MariaDB`, `MongoDB`, `RabbitMQ`, `Redis`, `store-api`, `store-web` y `store-worker`):** servicios de base de datos relacional y documental, cola de mensajería asíncrona, caché en memoria, API, interfaz web y trabajadores que validaron el funcionamiento y las pruebas del sistema.
+Herramientas usadas en el entorno dividido (Daniel y Alexis)
+- Multipass: motor de máquinas virtuales en Windows que permitió encender y administrar las instancias de cada equipo por separado (k3s-node-1 y k3s-node-2 en la PC de Daniel; k3s-node-3 en la PC de Alexis).
+- Tailscale: red malla (mesh network) usada para conectar de forma segura los nodos entre computadoras distintas, permitiendo que k3s-node-3 se comunicara con los nodos de Daniel y mantuviera el estado Ready en el clúster.
+- K3s: distribución ligera de Kubernetes (v1.31.2+k3s1) que unificó los 3 nodos (k3s-node-1, k3s-node-2 y k3s-node-3) bajo un mismo clúster para correr los pods, servicios, almacenamiento y cargas de trabajo.
+- kubectl: herramienta de línea de comandos usada para consultar el estado de los nodos y pods (kubectl get nodes, kubectl get pods -A -o wide), revisar logs, reiniciar despliegues y abrir accesos locales (kubectl port-forward) hacia la tienda (store-web en localhost:8080) y Grafana.
+- Git y GitHub (tuxtter/distributedsystems): repositorio base (fork) donde se mantuvieron el código, manifiestos y documentación del proyecto sincronizados entre ambos.
+- FluxCD: operador GitOps (flux-system) encargado de reconciliar de forma declarativa el estado del clúster a partir del repositorio en Git.
+- GitHub Actions y GHCR: automatización de construcción y publicación de imágenes de contenedor para los servicios (store-api, store-web, store-worker) hacia el registro de GitHub.
+- Stack de monitoreo en monitoring (loki-stack, Prometheus, Loki y Grafana): herramientas para recolectar métricas de nodos y contenedores, centralizar logs y visualizar tableros y consultas en Grafana.
+- Componentes del stack store (MariaDB, MongoDB, RabbitMQ, Redis, store-api, store-web y store-worker): servicios de base de datos relacional y documental, cola de mensajería asíncrona, caché en memoria, API, interfaz web y trabajadores que validaron el funcionamiento y las pruebas del sistema.
 
 **Repositorio base (fork del proyecto del profesor):** `tuxtter/distributedsystems` (`D:\distributedsystems`)  
 **Entorno:** K3s (`v1.31.2+k3s1`) sobre Multipass (`k3s-node-1`, `k3s-node-2` y `k3s-node-3` conectados entre Daniel y Alexis)  
