@@ -273,6 +273,8 @@ Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y
 
 
 Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y Memoria RAM en Nodos y Pods
+<img width="1917" height="492" alt="image" src="https://github.com/user-attachments/assets/21dc850c-10b6-42dd-bead-81acb4ddb886" />
+
 
 Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de MariaDB y Definiciones de RabbitMQ
 
