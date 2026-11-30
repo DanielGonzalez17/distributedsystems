@@ -260,6 +260,7 @@ Esta prueba evaluó el impacto de la memoria caché distribuida en los tiempos d
 
 Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilidad (100 Peticiones HTTP vía Red Mesh)
 <img width="1917" height="485" alt="Captura de pantalla 2026-11-29 211838" src="https://github.com/user-attachments/assets/a8c8c0db-5ed1-49e1-be24-9fb2cda53179" />
+Para validar la estabilidad y disponibilidad de la interfaz de programación bajo ráfagas de tráfico concurrente, se ejecutó una batería automatizada de 100 peticiones HTTP consecutivas contra el servicio store-api. La prueba verificó el código de estado de cada respuesta, confirmando un cumplimiento del 100% de respuestas exitosas (HTTP 200) sin errores de conexión, rechazos ni tiempos de espera agotados.
 
 Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ (reviews.queue / DLQ) y Persistencia en MongoDB
 <img width="1923" height="711" alt="image" src="https://github.com/user-attachments/assets/317dad2b-195c-4abe-ad37-4a319f7472f2" />
@@ -268,7 +269,7 @@ Esta evaluación comprobó el desacoplamiento entre la recepción de reseñas de
 
 Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspace_hits) y Llaves Activas en Redis
 <img width="1917" height="1010" alt="image" src="https://github.com/user-attachments/assets/238ff523-5bd4-43c1-8b2a-022acff05c20" />
-
+Mediante la inspección directa de las métricas internas del motor Redis (INFO stats y KEYS), se auditó el comportamiento operativo del almacenamiento en caché tras las cargas de trabajo. Los resultados registraron 398 aciertos de espacio de claves (keyspace_hits) frente a solo 6 fallos (keyspace_misses), alcanzando una efectividad del 98.5%, con cero expulsiones de claves por falta de memoria (evicted_keys: 0) y confirmando la expiración automática de llaves tras cumplir su ciclo de vida.
 
 Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y Autorrecuperación Automática
 <img width="1923" height="383" alt="image" src="https://github.com/user-attachments/assets/5136ac4d-18a6-44b1-a1bc-c0646202e7b5" />
@@ -277,7 +278,7 @@ Para comprobar la tolerancia a fallos a nivel de contenedor, se ejecutó la elim
 
 Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y Memoria RAM en Nodos y Pods
 <img width="1917" height="492" alt="image" src="https://github.com/user-attachments/assets/21dc850c-10b6-42dd-bead-81acb4ddb886" />
-
+A través del servidor de métricas del clúster (kubectl top nodes y kubectl top pods), se auditaron los niveles de utilización de cómputo y memoria en los tres nodos maestros/trabajadores y en los contenedores de la aplicación. Los nodos operaron en un rango saludable de entre 5% y 9% de CPU y entre 53% y 56% de memoria RAM, descartando cuellos de botella o condiciones de saturación de hardware bajo carga.
 
 Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de MariaDB y Definiciones de RabbitMQ
 <img width="1923" height="410" alt="image" src="https://github.com/user-attachments/assets/010c9b4a-b26d-4e65-9dd5-f69f0d0b38e3" />
@@ -286,7 +287,7 @@ Esta prueba validó los procedimientos de continuidad operativa mediante la gene
 
 Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxCD) y Estándares de Seguridad (PSA restricted)
 <img width="1917" height="560" alt="image" src="https://github.com/user-attachments/assets/e94a7a47-49ff-4fa8-9782-cfa133702967" />
-
+Se verificó el estado de reconciliación continua de los controladores GitOps (GitRepository y Kustomizations) en el clúster, confirmando que todos los manifiestos de infraestructura y aplicación (flux-system, platform-data, platform-rabbitmq y store-apps) se encontraban sincronizados con el repositorio remoto en Git. Asimismo, se auditó la configuración de etiquetas Pod Security Admission (PSA) en los namespaces para garantizar la aplicación de políticas de seguridad restrictivas.
 
 Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Cola de Reseñas (RabbitMQ + MongoDB)
 <img width="1916" height="471" alt="image" src="https://github.com/user-attachments/assets/ec7c0498-012b-4445-b285-6d27736d6342" />
@@ -296,7 +297,7 @@ Con el objetivo de asegurar la consistencia de datos frente a posibles reintento
 
 Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desviación (Drift Correction) con FluxCD
 <img width="1917" height="535" alt="image" src="https://github.com/user-attachments/assets/a9c86677-0b49-4eab-bdea-f80704a296a8" />
-
+Para demostrar la capacidad de autocuración declarativa de la arquitectura GitOps, se provocó una desviación manual escalando el despliegue store-api de 2 a 3 réplicas directamente sobre el clúster. Al forzar el ciclo de reconciliación de FluxCD, el sistema detectó la discrepancia respecto al estado deseado definido en Git y revirtió automáticamente el despliegue a sus 2 réplicas originales.
 
 Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauración Completa (Backup & Restore) en MongoDB
 <img width="1923" height="620" alt="image" src="https://github.com/user-attachments/assets/6ca90000-b385-4390-95d7-5cd8da9aa2e3" />
@@ -305,7 +306,7 @@ Esta prueba comprobó la recuperabilidad total del almacén documental mediante 
 
 Evidencia Desempeño 12 (Alexis - k3s-node-3): Simulación de Aislamiento de Nodo (Cordon/Uncordon) y Continuidad de Servicio
 <img width="1917" height="597" alt="image" src="https://github.com/user-attachments/assets/0136e38e-e9a3-4931-8eb1-b82602bca169" />
-
+Finalmente, se simuló una ventana de mantenimiento planificado marcando el nodo k3s-node-3 como no planificable (SchedulingDisabled) mediante el comando cordon. Durante el aislamiento del nodo se verificó que el punto de salud /health de store-api continuaba respondiendo correctamente sin degradación del servicio apoyándose en el resto del clúster, para posteriormente reincorporar el nodo con uncordon y confirmar su retorno a estado Read
 
 
 
