@@ -164,6 +164,15 @@ multipass exec k3s-node-1 -- sudo kubectl get gitrepository,kustomization -n flu
 ```
 
 ---
+Despliegue Activo (1/1 Running) de los Controladores GitOps de FluxCD (helm, kustomize, notification y source)
+<img width="1140" height="374" alt="image" src="https://github.com/user-attachments/assets/b2f29d4a-2d7d-4b4a-b011-cc4a15f92384" />
+
+Vinculación y Sincronización (READY: True) del GitRepository en GitHub con el Clúster K3s
+<img width="1600" height="176" alt="image" src="https://github.com/user-attachments/assets/c8369cf2-f704-47c2-8334-711843896469" />
+
+Reconciliación Automática (Applied revision) y Jerarquía de Dependencias (dependsOn) en FluxCD
+<img width="1600" height="838" alt="image" src="https://github.com/user-attachments/assets/2dce2c16-53b2-4a77-af06-300452e8ff76" />
+
 
 ## Fase 6 — Observabilidad y monitoreo
 
