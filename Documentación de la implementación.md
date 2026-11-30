@@ -258,6 +258,7 @@ Evidencia Desempeño 1 (Daniel - k3s-node-1): Comparativa de Latencia Cache Miss
 
 
 Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilidad (100 Peticiones HTTP vía Red Mesh)
+<img width="1917" height="485" alt="Captura de pantalla 2026-11-29 211838" src="https://github.com/user-attachments/assets/a8c8c0db-5ed1-49e1-be24-9fb2cda53179" />
 
 Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ (reviews.queue / DLQ) y Persistencia en MongoDB
 
