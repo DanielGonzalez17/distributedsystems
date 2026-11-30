@@ -253,8 +253,29 @@ multipass exec k3s-node-1 -- sudo kubectl get pvc -n store --kubeconfig=/etc/ran
 multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTimestamp --kubeconfig=/etc/rancher/k3s/k3s.yaml | Select-Object -Last 15
 ```
 
+Evidencia Desempeño 1 (Daniel - k3s-node-1): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis)
 
-videncia Desempeño 1 (Daniel): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis) 
+Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilidad (100 Peticiones HTTP vía Red Mesh)
+
+Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ (reviews.queue / DLQ) y Persistencia en MongoDB
+
+Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspace_hits) y Llaves Activas en Redis
+
+Evidencia Desempeño 5 (Daniel - k3s-node-1): Prueba de Resiliencia (Pod Kill) y Autorrecuperación Automática
+
+Evidencia Desempeño 6 (Alexis - k3s-node-3): Métricas de Saturación de CPU y Memoria RAM en Nodos y Pods
+
+Evidencia Desempeño 7 (Daniel - k3s-node-1): Prueba de Respaldo (Backup) de MariaDB y Definiciones de RabbitMQ
+
+Evidencia Desempeño 8 (Alexis - k3s-node-3): Auditoría de Estado GitOps (FluxCD) y Estándares de Seguridad (PSA restricted)
+
+Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Cola de Reseñas (RabbitMQ + MongoDB)
+
+Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desviación (Drift Correction) con FluxCD
+
+Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauración Completa (Backup & Restore) en MongoDB
+
+Evidencia Desempeño 12 (Alexis - k3s-node-3): Simulación de Aislamiento de Nodo (Cordon/Uncordon) y Continuidad de Servicio
 
 
 
