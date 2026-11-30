@@ -297,6 +297,8 @@ Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauració
 
 
 Evidencia Desempeño 12 (Alexis - k3s-node-3): Simulación de Aislamiento de Nodo (Cordon/Uncordon) y Continuidad de Servicio
+<img width="1917" height="597" alt="image" src="https://github.com/user-attachments/assets/0136e38e-e9a3-4931-8eb1-b82602bca169" />
+
 
 
 
