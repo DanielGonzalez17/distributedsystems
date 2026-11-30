@@ -193,6 +193,24 @@ Select-String -Path .\application\index.js,.\web\catalog.js -Pattern "trace|otel
 ```
 
 ---
+Acceso Autenticado al Panel Central de Observabilidad en Grafana (admin)
+<img width="1600" height="854" alt="image" src="https://github.com/user-attachments/assets/93f1c781-ac3e-4ae4-a504-86fd44fea0ba" />
+
+Consulta de Logs Centralizados en Loki para el Espacio de Nombres {namespace="store"}
+<img width="1600" height="892" alt="image" src="https://github.com/user-attachments/assets/62125641-01a9-4ee0-a1a3-b12721b9aed5" />
+
+Inspección Detallada de Trazas y Registros Estructurados (JSON) de Microservicios en Loki
+<img width="1600" height="901" alt="image" src="https://github.com/user-attachments/assets/524a03de-e28f-4764-bafc-0f1103a78488" />
+
+Filtrado Temporal y Análisis de Eventos en Vivo dentro de Grafana Explore
+<img width="1600" height="789" alt="image" src="https://github.com/user-attachments/assets/f3d6d270-a1ac-4add-8fc3-e4435e8bd2a0" />
+
+Monitoreo de Disponibilidad (up) y Métricas de Contenedores (mariadb, mongodb, rabbitmq) en Prometheus
+<img width="1600" height="879" alt="image" src="https://github.com/user-attachments/assets/259f9a1b-e5d8-4975-a0d0-19deb1c1035e" />
+
+Consulta PromQL Agregada (sum(up)) y Series Temporales del Clúster K3s en Prometheus
+<img width="1600" height="895" alt="image" src="https://github.com/user-attachments/assets/5450d749-6f40-4ae1-8070-d9c9aa1da657" />
+
 
 ## Fase 7 — Seguridad en Kubernetes
 
