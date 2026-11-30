@@ -1,5 +1,7 @@
 # Implementación del Upgrade Plan (`PLATFORM-MIGRATION-PLAN.md`) — Parcial 3
 
+## Herramientas usadas en el entorno dividido (Daniel y Alexis)
+
 - **Multipass:** motor de máquinas virtuales en Windows usado por separado entre Daniel (`k3s-node-1` y `k3s-node-2`) y Alexis (`k3s-node-3`).
 - **Tailscale:** red malla (*mesh network*) usada para conectar de forma segura los nodos entre computadoras distintas, permitiendo que `k3s-node-3` se comunicara con los nodos de Daniel y mantuviera el estado `Ready` en el clúster.
 - **K3s:** distribución ligera de Kubernetes (`v1.31.2+k3s1`) que unificó los 3 nodos (`k3s-node-1`, `k3s-node-2` y `k3s-node-3`) bajo un mismo clúster para correr los pods, servicios, almacenamiento y cargas de trabajo.
