@@ -293,6 +293,8 @@ Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desvia
 
 
 Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauración Completa (Backup & Restore) en MongoDB
+<img width="1923" height="620" alt="image" src="https://github.com/user-attachments/assets/6ca90000-b385-4390-95d7-5cd8da9aa2e3" />
+
 
 Evidencia Desempeño 12 (Alexis - k3s-node-3): Simulación de Aislamiento de Nodo (Cordon/Uncordon) y Continuidad de Servicio
 
