@@ -261,6 +261,8 @@ Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilid
 <img width="1917" height="485" alt="Captura de pantalla 2026-11-29 211838" src="https://github.com/user-attachments/assets/a8c8c0db-5ed1-49e1-be24-9fb2cda53179" />
 
 Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ (reviews.queue / DLQ) y Persistencia en MongoDB
+<img width="1923" height="711" alt="image" src="https://github.com/user-attachments/assets/317dad2b-195c-4abe-ad37-4a319f7472f2" />
+
 
 Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspace_hits) y Llaves Activas en Redis
 
