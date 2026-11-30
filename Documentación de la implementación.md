@@ -1,4 +1,4 @@
-# Implementación del Upgrade Plan (`PLATFORM-MIGRATION-PLAN.md`) — Parcial 2
+# Implementación del Upgrade Plan (`PLATFORM-MIGRATION-PLAN.md`) — Parcial 3
 
 **Repositorio base (fork del proyecto del profesor):** `tuxtter/distributedsystems` (`D:\distributedsystems`)  
 **Entorno:** K3s (`v1.31.2+k3s1`) sobre Multipass (`k3s-node-1`, `3.3Gi` de RAM total, ~`2.0Gi` disponibles al final)  
