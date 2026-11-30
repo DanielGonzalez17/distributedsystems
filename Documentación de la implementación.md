@@ -289,6 +289,8 @@ Evidencia Desempeño 9 (Daniel - k3s-node-1): Validación de Idempotencia en Col
 
 
 Evidencia Desempeño 10 (Alexis - k3s-node-3): Corrección Automática de Desviación (Drift Correction) con FluxCD
+<img width="1917" height="535" alt="image" src="https://github.com/user-attachments/assets/a9c86677-0b49-4eab-bdea-f80704a296a8" />
+
 
 Evidencia Desempeño 11 (Daniel - k3s-node-1): Prueba de Respaldo y Restauración Completa (Backup & Restore) en MongoDB
 
