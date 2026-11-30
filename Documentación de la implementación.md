@@ -263,6 +263,7 @@ Evidencia Desempeño 2 (Alexis - k3s-node-3): Validación de SLO de Disponibilid
 
 Evidencia Desempeño 3 (Daniel - k3s-node-1): Throughput Asíncrono en RabbitMQ (reviews.queue / DLQ) y Persistencia en MongoDB
 <img width="1923" height="711" alt="image" src="https://github.com/user-attachments/assets/317dad2b-195c-4abe-ad37-4a319f7472f2" />
+Esta evaluación comprobó el desacoplamiento entre la recepción de reseñas de usuarios y su almacenamiento definitivo en disco mediante el envío masivo de solicitudes POST hacia /products/{sku}/reviews. La API encoló los mensajes de forma inmediata en reviews.queue devolviendo respuestas HTTP 202 (Accepted), mientras que los trabajadores (store-worker) consumieron y persistieron los 25 registros en la colección product_reviews de MongoDB sin pérdida de mensajes ni acumulación en la cola de mensajes muertos (reviews.dlq).
 
 
 Evidencia Desempeño 4 (Alexis - k3s-node-3): Estadísticas de Aciertos (keyspace_hits) y Llaves Activas en Redis
