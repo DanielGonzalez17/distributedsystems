@@ -254,5 +254,5 @@ multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTim
 ```
 
 
-videncia Desempeño 1 (Daniel): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis)
+videncia Desempeño 1 (Daniel): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis) 
 
