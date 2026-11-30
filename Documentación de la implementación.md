@@ -252,3 +252,7 @@ Estabilidad de Microservicios (1/1 Running) y Consumo de Memoria (free -h) tras 
 multipass exec k3s-node-1 -- sudo kubectl get pvc -n store --kubeconfig=/etc/rancher/k3s/k3s.yaml
 multipass exec k3s-node-1 -- sudo kubectl get events -n store --sort-by=.lastTimestamp --kubeconfig=/etc/rancher/k3s/k3s.yaml | Select-Object -Last 15
 ```
+
+
+videncia Desempeño 1 (Daniel): Comparativa de Latencia Cache Miss (MariaDB) vs. Cache Hit (Redis)
+
